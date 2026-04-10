@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings &amp; Profile | Obsidian AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#0f131e",
+                    "on-secondary-container": "#b2b8cb",
+                    "on-error": "#690005",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-tertiary-container": "#340080",
+                    "on-secondary-fixed-variant": "#414756",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "on-error-container": "#ffdad6",
+                    "surface": "#0f131e",
+                    "inverse-surface": "#dfe2f2",
+                    "outline-variant": "#464554",
+                    "outline": "#908fa0",
+                    "error-container": "#93000a",
+                    "on-tertiary": "#3c0091",
+                    "primary": "#c0c1ff",
+                    "on-secondary": "#2a303f",
+                    "background": "#0f131e",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "surface-variant": "#313441",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-fixed": "#dde2f6",
+                    "on-primary-container": "#0d0096",
+                    "on-tertiary-fixed": "#23005c",
+                    "surface-container": "#1b1f2b",
+                    "on-secondary-fixed": "#151b29",
+                    "surface-container-lowest": "#0a0e19",
+                    "surface-tint": "#c0c1ff",
+                    "surface-container-high": "#262a36",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-primary": "#1000a9",
+                    "error": "#ffb4ab",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "inverse-primary": "#494bd6",
+                    "surface-bright": "#353945",
+                    "tertiary-container": "#a078ff",
+                    "secondary-container": "#434959",
+                    "on-surface": "#dfe2f2",
+                    "tertiary": "#d0bcff",
+                    "primary-fixed": "#e1e0ff",
+                    "on-primary-fixed": "#07006c",
+                    "on-background": "#dfe2f2",
+                    "secondary": "#c1c6d9",
+                    "surface-container-highest": "#313441",
+                    "primary-container": "#8083ff",
+                    "inverse-on-surface": "#2c303c",
+                    "surface-container-low": "#171b27"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0f131e; color: #dfe2f2; font-family: 'Inter', sans-serif; }
+        .glass-panel { backdrop-filter: blur(24px); background: rgba(27, 31, 43, 0.7); }
+        .ai-pulse { background: linear-gradient(135deg, #a078ff 0%, #c0c1ff 100%); }
+    </style>
+</head>
+<body class="antialiased overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#171b27] shadow-[4px_0_24px_rgba(0,0,0,0.3)] z-50 flex flex-col p-6 space-y-8 font-['Manrope'] font-medium text-sm">
+<div class="text-xl font-bold text-[#dfe2f2] tracking-tight">Obsidian AI</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center space-x-3 p-3 text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300 rounded-xl active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300 rounded-xl active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span>AI Studio</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300 rounded-xl active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="photo_library">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300 rounded-xl active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Credits</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-[#dfe2f2] bg-[#1b1f2b] rounded-xl shadow-[0_0_15px_rgba(99,102,241,0.1)] transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4 pt-6 border-t border-outline-variant/10">
+<div class="flex items-center space-x-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a creative professional in soft ambient lighting with a neutral gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8GPqv5IgLWJ1MF_YdCql_dqZrLnp9uJIX2B0MM9uMOrLTsWOedhP0pyTyzvo-Y18L2Y61UC92j2WHrD6AGofPiLy1aZdq0IDvfaBxl-jDWw33pbik8Jp_e9ZHW1PYrP7nx1MNrh-DQhE5WoTHo9lut6Bh6v8xMgSJHf62NuR_1kYlEW_zou1ThcCE242k25Lebqm9jLznkVjfFMTPjTZwGuA52B7Dv7F_X31H1islYQ3mqtfxi9vVWmn5wqoRIl4UpGIdWtG92SVA"/>
+<div>
+<p class="text-sm font-semibold text-on-surface">Alex Rivera</p>
+<p class="text-xs text-on-surface-variant">Pro Plan</p>
+</div>
+</div>
+<button class="w-full ai-pulse py-2.5 rounded-xl text-on-primary-container font-semibold text-sm shadow-[0_4px_20px_rgba(160,120,255,0.2)]">
+                New Project
+            </button>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-[#0f131e]/70 backdrop-blur-xl flex justify-between items-center h-16 px-8 ml-64 font-['Inter'] text-sm tracking-wide">
+<div class="flex items-center space-x-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-xl pl-10 pr-4 py-1.5 w-64 focus:ring-1 focus:ring-primary text-on-surface text-xs transition-all" placeholder="Search settings..." type="text"/>
+</div>
+<div class="flex items-center space-x-6">
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors" href="#">Models</a>
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors" href="#">API</a>
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors" href="#">Docs</a>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-2 px-3 py-1.5 bg-surface-container rounded-lg">
+<span class="text-primary font-semibold">$140.00</span>
+</div>
+<button class="bg-[#8083ff] text-[#0d0096] font-semibold px-4 py-1.5 rounded-lg hover:bg-primary transition-colors cursor-pointer active:opacity-80">
+                Upgrade
+            </button>
+<button class="material-symbols-outlined text-[#c7c4d7] hover:text-[#dfe2f2] cursor-pointer" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-[#c7c4d7] hover:text-[#dfe2f2] cursor-pointer" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 h-screen overflow-y-auto bg-surface">
+<div class="max-w-6xl mx-auto p-10">
+<header class="mb-10">
+<h1 class="text-4xl font-headline font-bold text-on-surface tracking-tight mb-2">Settings</h1>
+<p class="text-on-surface-variant font-body">Manage your account configurations and AI model preferences.</p>
+</header>
+<div class="grid grid-cols-12 gap-10">
+<!-- Page Internal Sidebar -->
+<nav class="col-span-3 space-y-1">
+<button class="w-full flex items-center space-x-3 px-4 py-3 bg-surface-container rounded-2xl text-on-surface font-medium transition-all">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+<span>Profile</span>
+</button>
+<button class="w-full flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low rounded-2xl transition-all">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span>Preferences</span>
+</button>
+<button class="w-full flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low rounded-2xl transition-all">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+<span>Security</span>
+</button>
+<button class="w-full flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low rounded-2xl transition-all">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span>Notifications</span>
+</button>
+<button class="w-full flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low rounded-2xl transition-all">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Billing</span>
+</button>
+</nav>
+<!-- Settings Forms Area -->
+<div class="col-span-9 space-y-8 pb-20">
+<!-- Profile Form Card -->
+<section class="bg-surface-container-low rounded-3xl p-8 space-y-8 shadow-[0_8px_32px_rgba(0,0,0,0.2)]">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-headline font-semibold text-on-surface">Account Profile</h2>
+<button class="text-sm font-label text-primary font-semibold hover:underline">Edit Avatar</button>
+</div>
+<div class="flex items-start space-x-8">
+<div class="relative group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-surface-variant p-1">
+<img class="w-full h-full rounded-full object-cover" data-alt="Close-up profile of a male architect with glasses looking thoughtfully at a screen, soft moody studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsNXs8w6g7jqIAVCy6qpNQba8Siu_nfuOmHYuyiZP2ADtWSzc-XPKhV58B0J6sSTqixmNeY9rMJB4Kcfmb0G1ZVD8Payasa89k6uPlLPiDVibeTlNoLxUWbdZHo2wj1O6mHYFnRI0Dw4kHROfDVeaOEQ8EmKR84pesre1fVCCVhhtK6Nwblwt4Qh2wjSvblcVv_6UHBsPMZa_MiFESknjIUhnDR70czdhZtHvgmb04c8PNQvXpDoBUpMK1-M9a8u4_NOv3NcoYxsRJ"/>
+</div>
+<div class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-white" data-icon="upload">upload</span>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-label text-on-surface-variant uppercase tracking-widest">Full Name</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary text-on-surface" type="text" value="Alex Rivera"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label text-on-surface-variant uppercase tracking-widest">Email Address</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary text-on-surface" type="email" value="alex.rivera@obsidian.ai"/>
+</div>
+<div class="space-y-2 col-span-2">
+<label class="text-xs font-label text-on-surface-variant uppercase tracking-widest">Bio</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary text-on-surface h-24 resize-none">Product Designer and AI Architect based in San Francisco. Exploring the limits of generative interfaces.</textarea>
+</div>
+</div>
+</div>
+</section>
+<!-- Preferences Grid (Bento Style) -->
+<div class="grid grid-cols-2 gap-6">
+<!-- Appearance -->
+<div class="bg-surface-container-low rounded-3xl p-6 space-y-6">
+<h3 class="text-lg font-headline font-semibold text-on-surface">Appearance</h3>
+<div class="flex items-center justify-between p-4 bg-surface-container rounded-2xl">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dark_mode">dark_mode</span>
+<span class="text-sm font-medium">Dark Mode</span>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-on-primary-container rounded-full ml-auto"></div>
+</div>
+</div>
+<div class="space-y-3">
+<label class="text-xs font-label text-on-surface-variant uppercase tracking-widest px-1">Interface Scale</label>
+<div class="flex items-center space-x-2">
+<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-2/3 h-full bg-primary"></div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">100%</span>
+</div>
+</div>
+</div>
+<!-- AI Configuration -->
+<div class="bg-surface-container-low rounded-3xl p-6 space-y-6">
+<h3 class="text-lg font-headline font-semibold text-on-surface">AI Model</h3>
+<div class="space-y-4">
+<div class="relative">
+<select class="w-full bg-surface-container appearance-none border-none rounded-2xl px-4 py-3 text-sm focus:ring-1 focus:ring-primary text-on-surface cursor-pointer">
+<option>Obsidian Titan-1 (Default)</option>
+<option>GPT-4 Omni</option>
+<option>Claude 3.5 Sonnet</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Model Temperature</span>
+<span class="text-xs font-mono text-primary">0.7</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification & Integrations -->
+<section class="bg-surface-container-low rounded-3xl p-8 space-y-8">
+<div class="grid grid-cols-2 gap-12">
+<!-- Switches -->
+<div class="space-y-6">
+<h3 class="text-lg font-headline font-semibold text-on-surface">System Alerts</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Generation Complete</span>
+<div class="w-10 h-5 bg-surface-container rounded-full relative p-1 cursor-pointer">
+<div class="w-3 h-3 bg-outline rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Credit Balance Low</span>
+<div class="w-10 h-5 bg-primary rounded-full relative p-1 cursor-pointer">
+<div class="w-3 h-3 bg-on-primary-container rounded-full ml-auto"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm text-on-surface-variant">Security Alerts</span>
+<div class="w-10 h-5 bg-primary rounded-full relative p-1 cursor-pointer">
+<div class="w-3 h-3 bg-on-primary-container rounded-full ml-auto"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Connected Accounts -->
+<div class="space-y-6">
+<h3 class="text-lg font-headline font-semibold text-on-surface">Connected Accounts</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-2xl">
+<div class="flex items-center space-x-3">
+<img class="w-6 h-6 rounded-md" data-alt="Google logo on white background with clean minimalist vector style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0sUAgO1oyMZ9z8HFMEwBDUP4BRdO_U9HCAc6c_bPXd86teztXduJRsDdeD5DjalumE-BJl66-ZZqRtcgwEU5nVg6rFw6Q0H_IBEqUsGB-fWyEvkE5K4yA3PlOPDUkI_d00FDZAQ5CzrWE-lnn3oe0GBawJDlhNfh0xAgfaNb2lq859987KvTIu1u-JFHzcdZe8kmadwS0yiVzpat2qM9ky2pIdGi0wrSDLki4wlR-MnlP5P6YK0hi0qlyDk76ElU-RbACfTQpmLYw"/>
+<span class="text-sm">Google</span>
+</div>
+<span class="text-[10px] font-label px-2 py-1 bg-primary/10 text-primary rounded-full uppercase tracking-tighter">Connected</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-2xl">
+<div class="flex items-center space-x-3">
+<img class="w-6 h-6 rounded-md" data-alt="Discord logo with its signature blurple color and stylized white controller icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYkPbCJ0M0vsnYw91Hz_ogQLCw63nVexYMWz-2aMPAD4hvggnKUmaoVftc3EegdEsit9GKZCL9EuBbmYGywbCqI4xw7i1WQ8as_LfZj_jXAZwvTLWdWc40Tik-eTR5smjoPhqkatCwJRJEkgLCcLzxZHcKOcfluBP6xT_7cXpGKLSTp-ArOKymC28R8hdLo8W6C3TRDs57f7FMJPcIeXsZZ8FxSnUxPGRDxOOg9EvjgbpVO0ktdvrSn8ciB1vWtWRPCwE_B0o_4fe9"/>
+<span class="text-sm">Discord</span>
+</div>
+<button class="text-[10px] font-label px-2 py-1 bg-surface-container-highest text-on-surface-variant rounded-full uppercase tracking-tighter hover:text-on-surface">Connect</button>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-2xl">
+<div class="flex items-center space-x-3">
+<img class="w-6 h-6 rounded-md" data-alt="Figma logo with multi-colored vibrant sections on a clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdKnpAzpYClindiGpamrMH2SshuZuZOeT2bulUnWlufF7yBF9EoPF193LVpokPwSOLn3Cic2IuQmW1pNqtFRrw09DMEVWLRFMJ26ZnokUAD7fDDyYy7YZUU2nH7SLGUwGwB_L0UJMH-WdUU3x3BEo-nruTBjF55W2eLgqf0ZondsSqRE-YMhl6jhut33-9l2pT9fkuPS1V8N5JtGw8wLOr4R8uGLgoKhsgEJJfHbnKJAQLLjaxeBsaZaqYzHXAhdFbeWDfQE8BSZcU"/>
+<span class="text-sm">Figma</span>
+</div>
+<button class="text-[10px] font-label px-2 py-1 bg-surface-container-highest text-on-surface-variant rounded-full uppercase tracking-tighter hover:text-on-surface">Connect</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Danger Zone -->
+<section class="border border-error/20 bg-error-container/5 rounded-3xl p-8 flex items-center justify-between">
+<div>
+<h3 class="text-lg font-headline font-semibold text-error">Deactivate Account</h3>
+<p class="text-sm text-on-surface-variant mt-1">This will permanently delete all your projects and model training data.</p>
+</div>
+<button class="px-6 py-2.5 bg-error-container text-on-error-container rounded-xl font-semibold text-sm hover:bg-red-800 transition-colors">
+                            Delete Account
+                        </button>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Global Floating Action Footer (Custom) -->
+<div class="fixed bottom-8 right-8 flex space-x-4 z-50">
+<button class="px-8 py-4 bg-surface-container-highest border border-outline-variant/10 rounded-2xl text-on-surface font-semibold shadow-2xl hover:bg-surface-bright transition-all active:scale-95">
+            Discard Changes
+        </button>
+<button class="px-10 py-4 ai-pulse rounded-2xl text-on-primary-container font-bold shadow-[0_8px_30px_rgba(160,120,255,0.3)] hover:brightness-110 transition-all active:scale-95">
+            Save Preferences
+        </button>
+</div>
+</body></html>

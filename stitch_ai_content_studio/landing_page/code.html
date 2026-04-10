@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Obsidian AI | Unleash Your Creative Potential</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#0f131e",
+                      "on-secondary-container": "#b2b8cb",
+                      "on-error": "#690005",
+                      "tertiary-fixed": "#e9ddff",
+                      "on-tertiary-container": "#340080",
+                      "on-secondary-fixed-variant": "#414756",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "on-error-container": "#ffdad6",
+                      "surface": "#0f131e",
+                      "inverse-surface": "#dfe2f2",
+                      "outline-variant": "#464554",
+                      "outline": "#908fa0",
+                      "error-container": "#93000a",
+                      "on-tertiary": "#3c0091",
+                      "primary": "#c0c1ff",
+                      "on-secondary": "#2a303f",
+                      "background": "#0f131e",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "surface-variant": "#313441",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "secondary-fixed": "#dde2f6",
+                      "on-primary-container": "#0d0096",
+                      "on-tertiary-fixed": "#23005c",
+                      "surface-container": "#1b1f2b",
+                      "on-secondary-fixed": "#151b29",
+                      "surface-container-lowest": "#0a0e19",
+                      "surface-tint": "#c0c1ff",
+                      "surface-container-high": "#262a36",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "on-surface-variant": "#c7c4d7",
+                      "on-primary": "#1000a9",
+                      "error": "#ffb4ab",
+                      "secondary-fixed-dim": "#c1c6d9",
+                      "inverse-primary": "#494bd6",
+                      "surface-bright": "#353945",
+                      "tertiary-container": "#a078ff",
+                      "secondary-container": "#434959",
+                      "on-surface": "#dfe2f2",
+                      "tertiary": "#d0bcff",
+                      "primary-fixed": "#e1e0ff",
+                      "on-primary-fixed": "#07006c",
+                      "on-background": "#dfe2f2",
+                      "secondary": "#c1c6d9",
+                      "surface-container-highest": "#313441",
+                      "primary-container": "#8083ff",
+                      "inverse-on-surface": "#2c303c",
+                      "surface-container-low": "#171b27"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "1.5rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .ai-pulse-gradient {
+            background: linear-gradient(135deg, #a078ff 0%, #c0c1ff 100%);
+        }
+        .glass-overlay {
+            background: rgba(49, 52, 65, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 right-0 w-full z-50 bg-[#0f131e]/70 backdrop-blur-xl flex justify-between items-center h-16 px-8">
+<div class="flex items-center gap-8">
+<span class="font-headline font-bold text-xl tracking-tight text-on-surface">Obsidian AI</span>
+<div class="hidden md:flex gap-6">
+<a class="text-[#8083ff] font-semibold font-label text-sm tracking-wide" href="#">Models</a>
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors font-label text-sm tracking-wide" href="#">API</a>
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors font-label text-sm tracking-wide" href="#">Docs</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[#c7c4d7] font-label text-sm">$140.00</span>
+<button class="bg-[#8083ff] text-on-primary-container px-4 py-1.5 rounded-md font-semibold text-sm cursor-pointer active:opacity-80 transition-all">Upgrade</button>
+<div class="flex items-center gap-2 ml-2">
+<span class="material-symbols-outlined text-[#c7c4d7] cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-[#c7c4d7] cursor-pointer">account_circle</span>
+</div>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 blur-[120px] rounded-full -z-10"></div>
+<div class="max-w-4xl mx-auto space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/15">
+<span class="material-symbols-outlined text-sm text-tertiary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-label text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">v4.0 Obsidian Engine Now Live</span>
+</div>
+<h1 class="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface leading-[1.1]">
+                    Unleash Your Creative <br/> <span class="text-transparent bg-clip-text ai-pulse-gradient">Potential with AI</span>
+</h1>
+<p class="max-w-xl mx-auto text-on-surface-variant text-lg md:text-xl leading-relaxed">
+                    The architect’s choice for generative content. Precision-engineered models for creators who demand absolute control and aesthetic excellence.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+<button class="ai-pulse-gradient text-on-tertiary-container px-8 py-4 rounded-xl font-headline font-bold text-lg shadow-[0_0_20px_rgba(160,120,255,0.3)] hover:scale-[1.02] transition-transform">
+                        Start Creating
+                    </button>
+<button class="bg-surface-container-low border border-outline-variant/15 text-on-surface px-8 py-4 rounded-xl font-headline font-bold text-lg hover:bg-surface-container-high transition-colors">
+                        See Studio Demo
+                    </button>
+</div>
+</div>
+</section>
+<!-- Product Mockup Section -->
+<section class="px-6 py-12">
+<div class="max-w-6xl mx-auto relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-tertiary/20 rounded-[2rem] blur-2xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+<div class="relative bg-surface-container-low rounded-xl overflow-hidden shadow-2xl border border-outline-variant/10">
+<!-- Studio Header Mockup -->
+<div class="h-12 bg-surface-container-high flex items-center px-6 gap-2 border-b border-outline-variant/5">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-error/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary/40"></div>
+</div>
+<div class="mx-auto bg-surface-container-lowest px-4 py-1 rounded-md text-[10px] text-on-surface-variant font-label">obsidian-ai-studio / project-elysium</div>
+</div>
+<!-- Workspace Layout -->
+<div class="flex h-[600px]">
+<div class="w-16 bg-surface-container-lowest flex flex-col items-center py-6 gap-6">
+<span class="material-symbols-outlined text-primary">brush</span>
+<span class="material-symbols-outlined text-on-surface-variant">image</span>
+<span class="material-symbols-outlined text-on-surface-variant">layers</span>
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</div>
+<div class="flex-1 p-8 grid grid-cols-2 gap-8 bg-surface-container">
+<div class="space-y-4">
+<div class="p-6 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<label class="text-[10px] uppercase font-bold text-on-surface-variant mb-2 block">Primary Prompt</label>
+<p class="text-sm text-on-surface">"Cinematic architectural photography of a digital monolith emerging from a dark obsidian lake under a violet nebula sky..."</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<label class="text-[10px] uppercase font-bold text-on-surface-variant mb-1 block">Contrast</label>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full w-4/5 bg-primary"></div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<label class="text-[10px] uppercase font-bold text-on-surface-variant mb-1 block">Entropy</label>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full w-1/3 bg-tertiary"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl bg-surface-container-lowest overflow-hidden shadow-inner relative group">
+<img alt="AI Generated Studio View" class="w-full h-full object-cover" data-alt="minimalist abstract 3D render of a dark obsidian monolith in a foggy purple environment with ethereal lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf7pIsRMzMrh_9eWAFhsEXmoe5_h02p8fYj_LOMCVzl2xGN7pHVx6K-URb0WRatQypYrKw9uzmsVPNMyY9nHdZwFIza7_KB-ZtTHYSzbx-XktrExeFCWLMtnLc2V4Jys7PPYGm5hVXhfUaRhh_Uds43vrNG33l5AhpFomMhAk8Zwj9nzNlNPCq34Dx4UR_7zWLe3X0ZSX3F3pBIFOMHrMRrxtfp_bsRR30wV0_aSS46fE6Nm6ykB39vWaGWX2m0jDhw9iW1k3HD9GM"/>
+<div class="absolute inset-0 bg-surface-container-lowest/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">zoom_in</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Highlights -->
+<section class="py-24 px-6 bg-surface-container-low">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="space-y-4 p-8 rounded-xl bg-surface-container border border-outline-variant/5">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">model_training</span>
+</div>
+<h3 class="font-headline text-xl font-bold">Next-Gen Models</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Access our proprietary Obsidian v4 models optimized for high-fidelity photorealism and artistic depth.</p>
+</div>
+<div class="space-y-4 p-8 rounded-xl bg-surface-container border border-outline-variant/5">
+<div class="w-12 h-12 rounded-lg bg-tertiary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary">tune</span>
+</div>
+<h3 class="font-headline text-xl font-bold">Precision Control</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Fine-tune every parameter from grain structure to light leakage with our granular architectural slider system.</p>
+</div>
+<div class="space-y-4 p-8 rounded-xl bg-surface-container border border-outline-variant/5">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary">groups</span>
+</div>
+<h3 class="font-headline text-xl font-bold">Instant Collaboration</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Share live studio sessions with your team. Review, edit, and iterate on generative outputs in real-time.</p>
+</div>
+</div>
+</section>
+<!-- AI Workflow Section -->
+<section class="py-32 px-6">
+<div class="max-w-5xl mx-auto">
+<div class="text-center mb-20">
+<h2 class="font-headline text-4xl font-bold mb-4">Prompt to Final Result</h2>
+<p class="text-on-surface-variant max-w-lg mx-auto">A seamless workflow designed for the modern professional architect of digital experiences.</p>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-4 relative">
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-primary/20 via-tertiary/20 to-primary/20 -translate-y-1/2 hidden md:block"></div>
+<div class="flex-1 relative z-10 w-full">
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/10 text-center space-y-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high mx-auto flex items-center justify-center border border-primary/40 text-primary font-bold">1</div>
+<h4 class="font-bold">Draft</h4>
+<p class="text-xs text-on-surface-variant">Write your architectural intent using natural language.</p>
+</div>
+</div>
+<div class="flex-1 relative z-10 w-full">
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/10 text-center space-y-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high mx-auto flex items-center justify-center border border-tertiary/40 text-tertiary font-bold">2</div>
+<h4 class="font-bold">Synthesize</h4>
+<p class="text-xs text-on-surface-variant">The engine constructs multiple latent variations.</p>
+</div>
+</div>
+<div class="flex-1 relative z-10 w-full">
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/10 text-center space-y-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high mx-auto flex items-center justify-center border border-primary/40 text-primary font-bold">3</div>
+<h4 class="font-bold">Refine</h4>
+<p class="text-xs text-on-surface-variant">Iterate with brush-ups and granular parameter tuning.</p>
+</div>
+</div>
+<div class="flex-1 relative z-10 w-full">
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/10 text-center space-y-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high mx-auto flex items-center justify-center border border-on-surface/40 text-on-surface font-bold">4</div>
+<h4 class="font-bold">Export</h4>
+<p class="text-xs text-on-surface-variant">Deploy high-resolution assets for any production.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Credits System Section -->
+<section class="py-24 px-6 bg-surface-container-low overflow-hidden relative">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+<div class="flex-1 space-y-6">
+<div class="inline-block px-3 py-1 rounded-full bg-secondary-container/30 text-secondary text-[10px] font-bold uppercase tracking-wider">The Economy</div>
+<h2 class="font-headline text-4xl font-bold">Transparent Credit Flow</h2>
+<p class="text-on-surface-variant text-lg">We believe in pay-per-value. No hidden fees, no complex tiers. Just a simple workflow that respects your project budget.</p>
+<div class="grid grid-cols-2 gap-4 pt-4">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="text-sm font-bold">Sign-up for 50 Free Credits</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="text-sm font-bold">1 Credit = 1 Generation</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="text-sm font-bold">Roll-over unused credits</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="text-sm font-bold">Commercial rights included</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 w-full max-w-md">
+<div class="bg-surface-container rounded-xl border border-outline-variant/15 p-8 shadow-2xl relative">
+<div class="absolute -top-10 -right-10 w-32 h-32 ai-pulse-gradient blur-3xl opacity-20"></div>
+<div class="space-y-8">
+<div class="flex justify-between items-center">
+<span class="font-headline font-bold text-xl">Current Balance</span>
+<span class="text-3xl font-headline font-extrabold text-primary">1,240</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">account_balance_wallet</span>
+</div>
+<span class="text-sm">Auto-Recharge</span>
+</div>
+<div class="w-10 h-5 bg-primary/20 rounded-full relative">
+<div class="absolute right-0.5 top-0.5 w-4 h-4 bg-primary rounded-full"></div>
+</div>
+</div>
+<button class="w-full py-4 bg-surface-container-highest rounded-xl font-bold hover:bg-surface-bright transition-colors">Buy 5,000 Credits - $49</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Use Cases Section -->
+<section class="py-32 px-6">
+<div class="max-w-6xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+<div class="max-w-xl">
+<h2 class="font-headline text-4xl font-bold mb-4">Built for Every Architect</h2>
+<p class="text-on-surface-variant">Whether you are building a startup or managing a global agency, Obsidian AI scales with your vision.</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-bold text-sm">Creators</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-bold text-sm hover:text-on-surface">Marketers</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-bold text-sm hover:text-on-surface">E-commerce</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-bold text-sm hover:text-on-surface">Agencies</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden bg-surface-container">
+<img alt="Creators Use Case" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="close-up of futuristic cybernetic technology with glowing neon lines and intricate metallic textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTurwD4af1Ap-edIchwNk3xu4yoL_FA5Wd5sJ3HaF9OlfA1EYDe7bsLXtq24yRC_EYovtQ-yf4rSFeiY55s6A3OSJSw50TNS4mXBZM5lj9A0YytOKh-LX-Hz8sEhkwc-1-QQHrkRkbKA2qr5X80Qi9d1cPGtiADhUMcATgUhTlSu8rIwajZYzi17Es8IIbD5wopGNIc3ZAura4Vkk6bwds7Mc7GShfydb1t8VAuU5AkMU57eKLa3d-vpSwPW7mYoKNvGxSKlsLH0Lp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/20 to-transparent p-8 flex flex-col justify-end">
+<h3 class="text-2xl font-headline font-bold mb-2">Digital Artists</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Turn concepts into high-fidelity portfolio pieces in seconds. Perfect for concept art and matte painting.</p>
+</div>
+</div>
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden bg-surface-container">
+<img alt="Marketers Use Case" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="high-end minimalist workspace with sleek laptop and artistic desktop setup in a moody atmospheric room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUE4J8F2PW-9Hr_j_Wy0FFFDYkTdxKGARxTnTf7lrAEs1evVZQQs6k8wkM-BgHM9D6skTizX33SSeTnPO1esLKwMgvg2yksurywihCvZEylODeH0VbjU1RYf1M09MAhImwtwqbF0KRnhl6FwNqrZ053ec8jIrIC-BKRHcC1usTU0nXJ9WUC-G95g9SZuKlwLtk4T-BPhTysf9wh5fGKs3rYmq6FjTpySyKgj3ke2bmbdNC8bmPAZoBEwtvf2-llalkF22KgFFQ8pyT"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/20 to-transparent p-8 flex flex-col justify-end">
+<h3 class="text-2xl font-headline font-bold mb-2">Brand Marketers</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Generate unique campaign visuals that align perfectly with your brand's aesthetic guidelines.</p>
+</div>
+</div>
+<div class="group relative aspect-[4/5] rounded-xl overflow-hidden bg-surface-container lg:col-span-1 md:col-span-2 lg:aspect-auto">
+<img alt="Agencies Use Case" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="vibrant blue and purple cosmic nebula with swirling stardust and deep space depth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5IVINC8kkecSWZHc219PeoWV-v9kh5zSJGuEDrq39DhCpTm_-OTHPpzDTT1Vamoam7i9oTCYmEfWnXHeZGbk21fFeDnX2XkQ1ZhSFA6yyqGhKgr9C0XWE_AeL5M8em2DDPtngzuXBbKpZ8GZF-dWn6gEHnGVh21CUcqtLLZe-jwPvUyj3398JXVq4eRkRKrfgzpT-pJFPcwYh8Y3f83F5qwfnnxXrtxZkIM3xBVDLSQDqFZxR4_CAgxwHrMY9mspwfXA4Qf7n94R5"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/20 to-transparent p-8 flex flex-col justify-end">
+<h3 class="text-2xl font-headline font-bold mb-2">Creative Agencies</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Scale production without increasing overhead. Deliver premium content to 10x more clients.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Teaser -->
+<section class="py-24 px-6 bg-surface-container-lowest">
+<div class="max-w-4xl mx-auto text-center space-y-12">
+<div class="space-y-4">
+<h2 class="font-headline text-4xl font-bold">Premium Power, Simple Pricing</h2>
+<p class="text-on-surface-variant">The only tool you need to manifest your imagination.</p>
+</div>
+<div class="grid md:grid-cols-2 gap-8 text-left">
+<!-- Pay As You Go -->
+<div class="p-8 rounded-xl bg-surface-container border border-outline-variant/10 flex flex-col">
+<h3 class="text-xl font-bold mb-2">Pay-as-you-go</h3>
+<p class="text-sm text-on-surface-variant mb-6">For occasional projects and experimentation.</p>
+<div class="text-4xl font-headline font-extrabold mb-8">$0<span class="text-lg font-normal text-on-surface-variant">/mo</span></div>
+<ul class="space-y-4 mb-8 flex-1">
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-sm">done</span> $0.10 per credit</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-sm">done</span> Standard Generation</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-sm">done</span> Community Access</li>
+</ul>
+<button class="w-full py-4 bg-surface-container-high rounded-xl font-bold hover:bg-surface-bright transition-colors">Get Started</button>
+</div>
+<!-- Pro Plan -->
+<div class="p-8 rounded-xl bg-surface-container border-2 border-primary/40 flex flex-col relative">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 ai-pulse-gradient px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-on-tertiary-container shadow-lg">Most Popular</div>
+<h3 class="text-xl font-bold mb-2">Architect Pro</h3>
+<p class="text-sm text-on-surface-variant mb-6">For serious creators building the future.</p>
+<div class="text-4xl font-headline font-extrabold mb-8">$49<span class="text-lg font-normal text-on-surface-variant">/mo</span></div>
+<ul class="space-y-4 mb-8 flex-1">
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-sm">done</span> 5,000 Credits included</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-sm">done</span> Priority GPU Access</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-sm">done</span> Private Studio Sessions</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-sm">done</span> Commercial License</li>
+</ul>
+<button class="w-full py-4 ai-pulse-gradient text-on-tertiary-container rounded-xl font-bold hover:scale-[1.02] transition-transform">Start 14-Day Free Trial</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-40 px-6 relative overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(128,131,255,0.1),transparent)] -z-10"></div>
+<div class="max-w-3xl mx-auto text-center space-y-10">
+<h2 class="font-headline text-5xl font-bold tracking-tight">Ready to build your <br/> next masterpiece?</h2>
+<p class="text-xl text-on-surface-variant">Join 50,000+ creators and start your journey with Obsidian AI today.</p>
+<button class="ai-pulse-gradient text-on-tertiary-container px-12 py-5 rounded-xl font-headline font-extrabold text-xl shadow-[0_20px_40px_rgba(160,120,255,0.2)] hover:shadow-[0_20px_50px_rgba(160,120,255,0.4)] transition-all">
+                    Initialize Project Now
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/10 pt-20 pb-12 px-8">
+<div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 mb-16">
+<div class="col-span-2 space-y-6">
+<span class="font-headline font-bold text-2xl tracking-tight text-on-surface">Obsidian AI</span>
+<p class="text-sm text-on-surface-variant max-w-xs leading-relaxed">Defining the next era of high-end generative content. Precision, performance, and aesthetic excellence.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">language</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">terminal</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">podcasts</span>
+</div>
+</div>
+<div>
+<h5 class="font-bold text-sm mb-6">Product</h5>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Models</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">AI Studio</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">API Docs</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Roadmap</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-sm mb-6">Company</h5>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Journal</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-sm mb-6">Resources</h5>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Guidelines</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Prompting</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Showcase</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-sm mb-6">Legal</h5>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cookies</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">License</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-on-surface-variant">© 2024 Obsidian AI Technologies. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<span class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary/40 animate-pulse"></span> Systems Operational
+                </span>
+<span class="text-xs text-on-surface-variant">Built on Obsidian v4.0</span>
+</div>
+</div>
+</footer>
+</body></html>

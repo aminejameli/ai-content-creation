@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gallery &amp; History | Obsidian AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#0f131e",
+                    "on-secondary-container": "#b2b8cb",
+                    "on-error": "#690005",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-tertiary-container": "#340080",
+                    "on-secondary-fixed-variant": "#414756",
+                    "on-tertiary-fixed-variant": "#5516be",
+                    "on-error-container": "#ffdad6",
+                    "surface": "#0f131e",
+                    "inverse-surface": "#dfe2f2",
+                    "outline-variant": "#464554",
+                    "outline": "#908fa0",
+                    "error-container": "#93000a",
+                    "on-tertiary": "#3c0091",
+                    "primary": "#c0c1ff",
+                    "on-secondary": "#2a303f",
+                    "background": "#0f131e",
+                    "tertiary-fixed-dim": "#d0bcff",
+                    "surface-variant": "#313441",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "secondary-fixed": "#dde2f6",
+                    "on-primary-container": "#0d0096",
+                    "on-tertiary-fixed": "#23005c",
+                    "surface-container": "#1b1f2b",
+                    "on-secondary-fixed": "#151b29",
+                    "surface-container-lowest": "#0a0e19",
+                    "surface-tint": "#c0c1ff",
+                    "surface-container-high": "#262a36",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-primary": "#1000a9",
+                    "error": "#ffb4ab",
+                    "secondary-fixed-dim": "#c1c6d9",
+                    "inverse-primary": "#494bd6",
+                    "surface-bright": "#353945",
+                    "tertiary-container": "#a078ff",
+                    "secondary-container": "#434959",
+                    "on-surface": "#dfe2f2",
+                    "tertiary": "#d0bcff",
+                    "primary-fixed": "#e1e0ff",
+                    "on-primary-fixed": "#07006c",
+                    "on-background": "#dfe2f2",
+                    "secondary": "#c1c6d9",
+                    "surface-container-highest": "#313441",
+                    "primary-container": "#8083ff",
+                    "inverse-on-surface": "#2c303c",
+                    "surface-container-low": "#171b27"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1.25rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        font-size: 20px;
+      }
+      .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: #313441; border-radius: 10px; }
+      .glass-card {
+        background: rgba(27, 31, 43, 0.7);
+        backdrop-filter: blur(12px);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#171b27] shadow-[4px_0_24px_rgba(0,0,0,0.3)] flex flex-col p-6 space-y-8 z-50">
+<div class="flex flex-col space-y-1">
+<h1 class="text-xl font-bold text-[#dfe2f2] tracking-tight font-headline">Obsidian AI</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-bold">Pro Plan</p>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-xl font-semibold flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+            New Project
+        </button>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Manrope'] font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-['Manrope'] font-medium text-sm">AI Studio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#dfe2f2] bg-[#1b1f2b] shadow-[0_0_15px_rgba(99,102,241,0.1)] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="photo_library">photo_library</span>
+<span class="font-['Manrope'] font-medium text-sm">Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-['Manrope'] font-medium text-sm">Credits</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Manrope'] font-medium text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User Profile" data-alt="close-up portrait of a woman with sleek modern styling in a dark futuristic studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOKp5J0dt8jM0hlB0vuYcIkPr8R9afTeD6G-anmj5PpW0uUxwTVvZJ6Qld8aNJPkArdcA8bj9TXhwnpNI7IkIuKRzYqPlDxNvhZHIdrSVSYLl0U7aHJD7EyyyuFyYyjv2jVbP1BXLiwHyTa4v3AqcLDU7a6BqytF1muw6mAjtHUWcInf_5yQIZIIXtRhaIypmuLFDOO_-MUA7IAFtsr5Pr4Ui-BaJPNFQEypR3_PjcJMlTCnIPaX62bhQL689E6ICXKgojyF3aVbtt"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold truncate">Alex Chen</p>
+<p class="text-[10px] text-on-surface-variant truncate">alex.c@obsidian.io</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-[#0f131e]/70 backdrop-blur-xl flex justify-between items-center h-16 px-8">
+<div class="flex-1 flex items-center">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-primary/30 transition-all placeholder:text-outline/50" placeholder="Search gallery by prompt or model..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6 font-['Inter'] text-sm tracking-wide">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors" href="#">Models</a>
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors" href="#">API</a>
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors" href="#">Docs</a>
+</nav>
+<div class="h-4 w-px bg-outline-variant/20 hidden lg:block"></div>
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-outline font-bold leading-none">BALANCE</span>
+<span class="text-[#8083ff] font-semibold">$140.00</span>
+</div>
+<button class="px-4 py-2 bg-surface-container-highest rounded-lg font-medium hover:bg-surface-bright transition-colors">Upgrade</button>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined cursor-pointer text-[#c7c4d7] hover:text-[#dfe2f2]" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer text-[#c7c4d7] hover:text-[#dfe2f2]" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-8 pb-12 min-h-screen">
+<!-- Header & Filters Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h2 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface mb-2">Your Gallery</h2>
+<p class="text-on-surface-variant max-w-lg">Explore your historical generations, refined artifacts, and experimental prototypes across all Obsidian models.</p>
+</div>
+<div class="flex items-center p-1 bg-surface-container-low rounded-xl">
+<button class="px-5 py-2 rounded-lg text-sm font-medium bg-surface-container-highest text-on-surface shadow-sm">Images</button>
+<button class="px-5 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors">Text</button>
+<button class="px-5 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                    Favorites
+                </button>
+</div>
+</div>
+<!-- Bento Grid Gallery -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Card 1 (Large Featured) -->
+<div class="group relative bg-surface-container rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 hover:-translate-y-2 col-span-1 sm:col-span-2 lg:col-span-2">
+<div class="aspect-[16/9] relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="abstract fluid 3D render with flowing silk textures in deep obsidian black and iridescent violet light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfcHtOxX5ZaeDuonjDPgZJ3jlulxdYgsGaagRg5JwC4aR2QDXBXCGKrsfNOWoNLSvHd-JVnAIjdzynLjEC61wh3UPn03rIkW4MbSRkFtWZgohshxD8ZdUGfqWvwsCAG4CG32sfO_HXjhGGiA6paSsddxFGviVUa3VX4uXY5yu7KShIMQj5FHSCzMX85nlPv9bcfOBmQWA7KjXDE2s3GGYn4dFM5ZT1cMRg0KRHRpt0IoN3GbZZ3fYhCZD0yFuikb84cgdKapO23eh0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent opacity-60"></div>
+<!-- Top Badges -->
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 bg-surface-container-highest/80 backdrop-blur-md rounded-full text-[10px] font-bold tracking-widest uppercase border border-outline-variant/20">GPT-4V OPTIMIZED</span>
+<span class="px-3 py-1 bg-tertiary-container/30 backdrop-blur-md text-tertiary rounded-full text-[10px] font-bold tracking-widest uppercase border border-tertiary/20">ELITE TIER</span>
+</div>
+<!-- Floating Hover Actions -->
+<div class="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-surface-dim/40 backdrop-blur-[2px]">
+<button class="p-3 bg-white text-surface-dim rounded-full hover:scale-110 transition-transform shadow-xl" title="Remix">
+<span class="material-symbols-outlined">auto_fix</span>
+</button>
+<button class="p-3 bg-white text-surface-dim rounded-full hover:scale-110 transition-transform shadow-xl" title="Download">
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="p-3 bg-white text-surface-dim rounded-full hover:scale-110 transition-transform shadow-xl" title="Reuse Prompt">
+<span class="material-symbols-outlined">history_edu</span>
+</button>
+<button class="p-3 bg-white text-surface-dim rounded-full hover:scale-110 transition-transform shadow-xl" title="Share">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-lg">Obsidian Monolith Concept</h3>
+<span class="text-primary font-mono text-sm font-bold">120 Credits</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-4 italic">"Hyper-realistic architectural render of a black obsidian skyscraper in a foggy neon cyberpunk city, cinematic lighting, 8k resolution..."</p>
+<div class="flex items-center justify-between text-xs text-outline font-medium">
+<span>Oct 24, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">timer</span> 14s rendering</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative bg-surface-container rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="minimalist 3D wave pattern in soft pastel purple and blue tones with studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZD0_gEBBBDHRO5OfBeWC351lVq3vO0RSY_ZvCAKXp_4-KoJPXP0G4n3Q3Ij0ASSdORGmvoSZL69bWbPkjDOlLTo9_iOmNWPQYDsl92KYTzLhQFbmWZU2X1Hgi0ZEM8hd-DUMa9SWYMGwteqf8Aol-LtXWz5GNYzPlKB6X0uPDmBj2hQ6uhNVpKyFJw70aWVTSOHAh2bcuA30TqdTi8fXnNnZou1H2MyYGv3luj22Jc5khjKg4TRy8wUb9fjeOBP55KEzgi3yIG9sX"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all flex justify-between gap-2">
+<button class="flex-1 py-2 bg-surface-bright rounded-lg text-xs font-bold uppercase tracking-tighter">Remix</button>
+<button class="p-2 bg-surface-bright rounded-lg"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-primary-container tracking-widest uppercase">STABLE-X</span>
+<span class="text-xs text-outline font-bold">12 Credits</span>
+</div>
+<h4 class="font-headline font-semibold text-sm truncate">Soft Waves Abstract</h4>
+<p class="text-[10px] text-outline mt-2 uppercase tracking-widest">Oct 22, 2023</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-surface-container rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="dramatic close up of liquid gold swirling into dark liquid with golden particle effects" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1lYn0EQyd0zJdbddO4U7mbUb0pycbxieV9D3ZehnlNXk4WVSzBWcJrdy8dnOMISKS52QZly3YRqB6wOcn5WJhyOFfA9or-3cFKm6gm982sps0fLOpAjcwL28Iq81P3SOb9Lo4aqP5_TGCz4ID73f5-9nGhpiy-XBPKBHfKWP_ROyLGDu9BvQpj0lHDDWxpmxYFv6vjzo_UO7bmePqbMCaX14h8WaCMXsH8sLDVRH6FnL16E2OQDoxORRuJ_ZrbE1qi1ALpgb711vb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all flex justify-between gap-2">
+<button class="flex-1 py-2 bg-surface-bright rounded-lg text-xs font-bold uppercase tracking-tighter">Remix</button>
+<button class="p-2 bg-surface-bright rounded-lg"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-primary-container tracking-widest uppercase">DALL-E 3</span>
+<span class="text-xs text-outline font-bold">45 Credits</span>
+</div>
+<h4 class="font-headline font-semibold text-sm truncate">Liquid Alchemy</h4>
+<p class="text-[10px] text-outline mt-2 uppercase tracking-widest">Oct 21, 2023</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative bg-surface-container rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="satellite view of earth at night with glowing data networks and glowing city lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz2SQMrDan9ihOFSz7PBqH_RJH9Rehpm0upeDmxPPgtGrnp7K9J8TrSNLvgbRsgphJjmBRdTBVM9huFj0IVU2y7IAwu5rHGGCJl0Pn92Fb3T-XUbqdaAPxwgXxwAxCMPPj5YTXwBb4SiGDR7ZgT8FvQekNZhj10qBKIpznNpnQ47A5Ifhlk-Cff3Xf8GVTuh2PD5t8LwwYD7shGpC6hBEDc-EfTMck5xYEePAPNqB1WzrEqyzw_rdzPzNyjrb41GN_BGWxAzyEE5hO"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all flex justify-between gap-2">
+<button class="flex-1 py-2 bg-surface-bright rounded-lg text-xs font-bold uppercase tracking-tighter">Remix</button>
+<button class="p-2 bg-surface-bright rounded-lg"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-primary-container tracking-widest uppercase">OBSIDIAN-PRO</span>
+<span class="text-xs text-outline font-bold">80 Credits</span>
+</div>
+<h4 class="font-headline font-semibold text-sm truncate">Global Pulse Map</h4>
+<p class="text-[10px] text-outline mt-2 uppercase tracking-widest">Oct 20, 2023</p>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group relative bg-surface-container rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="monochrome topographic map lines on a dark charcoal background with sharp edges" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwH7zJjhnPoNk1JQXC1qH9aZJtlk6cxKUT7FnG3gukkWHob8I0VbbiUyheNqx35chz0EYNIklvz51hExEUdIsYAMlCAgzPVhEKGtAFSLKQLcjPL9uNP6-82-ukszZk_7iBwLHHl-tYpfaJ324DSqOrG0lxUQVW7uFJUHpn-pi5unSKuff9EuiTZ_Obj0H_Jsdivr_Dq87nQMQtDhE3wvtbdTSheN7-tBD-O-D9k8gXkA-YEJVqIv9Us33XBPHmQB5qv1xkBNqHw9xk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all flex justify-between gap-2">
+<button class="flex-1 py-2 bg-surface-bright rounded-lg text-xs font-bold uppercase tracking-tighter">Remix</button>
+<button class="p-2 bg-surface-bright rounded-lg"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-primary-container tracking-widest uppercase">TEXT-TO-SVG</span>
+<span class="text-xs text-outline font-bold">5 Credits</span>
+</div>
+<h4 class="font-headline font-semibold text-sm truncate">Topo Mesh V1</h4>
+<p class="text-[10px] text-outline mt-2 uppercase tracking-widest">Oct 19, 2023</p>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group relative bg-surface-container rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="minimalist gradient of deep red to soft orange with grainy film texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyfkios2RwvI77V6-ntBvmKjFrs9I7aD3Hi3cAVJ4TcfXevk78ur0my8QT2Lz6Z2DEnIAx3gl9A-z0UJvoirYAOIpA1g1U3MEzPp9XZr2Qfd-UOIQ8pHekyKG4osCRLpvBcOWLMxp7xQM1KAKqhxyKrTsM_BsB7J6JLkL7oYMPBx6BFfk3ID2emBSt1De1f6GCK9L2Z8svLPz-0aXc-EvUGmRATylZB-Aqs44lor0PB9Q-0dVp4rd4L3bVHO_xMyFCqYJ3cVl2pcIj"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all flex justify-between gap-2">
+<button class="flex-1 py-2 bg-surface-bright rounded-lg text-xs font-bold uppercase tracking-tighter">Remix</button>
+<button class="p-2 bg-surface-bright rounded-lg"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-primary-container tracking-widest uppercase">CANVAS-GEN</span>
+<span class="text-xs text-outline font-bold">20 Credits</span>
+</div>
+<h4 class="font-headline font-semibold text-sm truncate">Sunset Haze Study</h4>
+<p class="text-[10px] text-outline mt-2 uppercase tracking-widest">Oct 18, 2023</p>
+</div>
+</div>
+<!-- Card 7 -->
+<div class="group relative bg-surface-container rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-square relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="macro crystalline structure with prismatic rainbow light refracting through glass" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7mgiHF9Kckw-1g6GVc9kshG9N4rLzW0wygvA3y1zbtj-WXATfbUNU7VZeq9-fO_FupzLIi_oS08hHituUyP-kGce2RKRx4BnlmXkFrKX00k7Te8NWlZQ3vk0yQNqmYvNiYCRm8BxI4-jTiMtaFkODYiyegMdo-FCCmtUtewwOEiX__BJiPCrpo2NVWER9p8HV8LmsaPwHekb6N3wc0YG1CTJw9IJfZKM6FPA6j5jaes9z-pvMrYfsT8WnzRoueF48kBioq100q-2q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all flex justify-between gap-2">
+<button class="flex-1 py-2 bg-surface-bright rounded-lg text-xs font-bold uppercase tracking-tighter">Remix</button>
+<button class="p-2 bg-surface-bright rounded-lg"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-primary-container tracking-widest uppercase">ELITE-V2</span>
+<span class="text-xs text-outline font-bold">150 Credits</span>
+</div>
+<h4 class="font-headline font-semibold text-sm truncate">Prismatic Geometry</h4>
+<p class="text-[10px] text-outline mt-2 uppercase tracking-widest">Oct 17, 2023</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Side Detail Drawer (Placeholder/State Hidden) -->
+<aside class="fixed top-0 right-0 h-screen w-96 bg-surface-container shadow-[-8px_0_40px_rgba(0,0,0,0.4)] z-[60] p-8 border-l border-outline-variant/10 transform translate-x-full transition-transform duration-500">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline font-bold text-xl">Asset Details</h3>
+<button class="p-2 hover:bg-surface-bright rounded-lg transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-8 custom-scrollbar h-[calc(100%-80px)] overflow-y-auto pr-2">
+<div class="aspect-square rounded-xl bg-surface-dim overflow-hidden">
+<img alt="Preview" class="w-full h-full object-cover" data-alt="abstract fluid 3D render with flowing silk textures in deep obsidian black and iridescent violet light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGNA8nzWXKoKskEY-eAr9XTk-zgnZSmDJv0vQx_m04qjoJA6R1nxgKiOdplpjmfXzU0uY9yuE08dOqq9ttNCG7winGG377I5Gi1wJcO5EKl8KdzIcOwyP0Nyzx2RnErHL4PjASuLK7Y7zATHR1hCwgttPIcrDIM7yI_0ecBc6DS3g_CPdS62vM_PFj9KGqxqJ1Ga5TAKHsp4nYm39et-KWr-94CtGzazNn0RrWNrewvBxnjqPgmlcws5v0vLBqQta_NjO2x7FSPro1"/>
+</div>
+<div class="space-y-6">
+<div>
+<label class="text-[10px] font-bold text-outline tracking-widest uppercase mb-2 block">Prompt</label>
+<div class="p-4 bg-surface-container-lowest rounded-xl text-sm leading-relaxed text-on-surface-variant">
+                        "Hyper-realistic architectural render of a black obsidian skyscraper in a foggy neon cyberpunk city, cinematic lighting, 8k resolution, ray tracing, unreal engine 5, intricate details, moody atmosphere"
+                    </div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-low rounded-xl">
+<label class="text-[10px] font-bold text-outline tracking-widest uppercase mb-1 block">Model</label>
+<p class="font-semibold text-sm">GPT-4V Optimized</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<label class="text-[10px] font-bold text-outline tracking-widest uppercase mb-1 block">Ratio</label>
+<p class="font-semibold text-sm">16:9</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<label class="text-[10px] font-bold text-outline tracking-widest uppercase mb-1 block">Steps</label>
+<p class="font-semibold text-sm">50</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<label class="text-[10px] font-bold text-outline tracking-widest uppercase mb-1 block">Seed</label>
+<p class="font-semibold text-sm">849,203,112</p>
+</div>
+</div>
+<div class="pt-6 flex gap-3">
+<button class="flex-1 py-3 bg-primary-container text-on-primary-container rounded-xl font-bold text-sm shadow-lg shadow-primary/10">Use Prompt</button>
+<button class="flex-1 py-3 bg-surface-bright rounded-xl font-bold text-sm">Download</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- FAB for New Creation (Mobile only) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 rounded-full bg-primary-container text-on-primary-container shadow-2xl flex items-center justify-center z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">add</span>
+</button>
+</body></html>

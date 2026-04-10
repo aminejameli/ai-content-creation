@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Obsidian AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#0a0e19",
+                      "on-primary": "#1000a9",
+                      "surface": "#0f131e",
+                      "inverse-primary": "#494bd6",
+                      "surface-container-highest": "#313441",
+                      "on-secondary-fixed-variant": "#414756",
+                      "secondary-fixed": "#dde2f6",
+                      "on-secondary": "#2a303f",
+                      "on-surface-variant": "#c7c4d7",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "surface-variant": "#313441",
+                      "on-error-container": "#ffdad6",
+                      "secondary-container": "#434959",
+                      "surface-tint": "#c0c1ff",
+                      "primary-container": "#8083ff",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "surface-container-low": "#171b27",
+                      "inverse-on-surface": "#2c303c",
+                      "tertiary-container": "#a078ff",
+                      "outline-variant": "#464554",
+                      "error": "#ffb4ab",
+                      "background": "#0f131e",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "on-secondary-container": "#b2b8cb",
+                      "on-tertiary-fixed": "#23005c",
+                      "surface-bright": "#353945",
+                      "tertiary": "#d0bcff",
+                      "on-tertiary-container": "#340080",
+                      "on-error": "#690005",
+                      "primary": "#c0c1ff",
+                      "error-container": "#93000a",
+                      "on-background": "#dfe2f2",
+                      "surface-container-high": "#262a36",
+                      "on-tertiary": "#3c0091",
+                      "on-primary-fixed": "#07006c",
+                      "on-surface": "#dfe2f2",
+                      "inverse-surface": "#dfe2f2",
+                      "surface-container": "#1b1f2b",
+                      "outline": "#908fa0",
+                      "secondary": "#c1c6d9",
+                      "surface-dim": "#0f131e",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "secondary-fixed-dim": "#c1c6d9",
+                      "primary-fixed": "#e1e0ff",
+                      "on-secondary-fixed": "#151b29",
+                      "tertiary-fixed": "#e9ddff",
+                      "on-primary-container": "#0d0096"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "1.25rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-obsidian-gradient {
+            background: linear-gradient(135deg, #a078ff 0%, #8083ff 100%);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+      </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased no-scrollbar overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#171b27] flex flex-col p-6 space-y-8 shadow-[4px_0_24px_rgba(0,0,0,0.3)] z-50">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-obsidian-gradient rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(128,131,255,0.3)]">
+<span class="material-symbols-outlined text-surface" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold text-[#dfe2f2] tracking-tight font-headline">Obsidian AI</span>
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/70">Pro Plan</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 text-[#dfe2f2] bg-[#1b1f2b] rounded-xl shadow-[0_0_15px_rgba(99,102,241,0.1)] transition-all duration-300 font-['Manrope'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300 active:scale-95 font-['Manrope'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span>AI Studio</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300 active:scale-95 font-['Manrope'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300 active:scale-95 font-['Manrope'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Credits</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-[#c7c4d7] hover:text-[#dfe2f2] hover:bg-[#1b1f2b] transition-all duration-300 active:scale-95 font-['Manrope'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6">
+<button class="w-full bg-primary-container text-on-primary-container font-semibold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 transition-all duration-300 hover:brightness-110 active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span>
+<span class="text-sm">New Project</span>
+</button>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 flex justify-between items-center px-8 bg-[#0f131e]/70 backdrop-blur-xl z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl pl-10 pr-4 py-2 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:ring-1 focus:ring-primary/30 transition-all" placeholder="Search models, files, or assets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-6 ml-8">
+<div class="hidden md:flex items-center space-x-6 font-['Inter'] text-sm tracking-wide">
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors cursor-pointer" href="#">Models</a>
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors cursor-pointer" href="#">API</a>
+<a class="text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors cursor-pointer" href="#">Docs</a>
+</div>
+<div class="h-6 w-px bg-outline-variant/20"></div>
+<div class="flex items-center space-x-4">
+<button class="relative p-2 text-[#c7c4d7] hover:text-[#dfe2f2] transition-colors cursor-pointer">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-tertiary-container rounded-full ring-2 ring-surface"></span>
+</button>
+<div class="flex items-center space-x-3 cursor-pointer group">
+<div class="w-8 h-8 rounded-full overflow-hidden ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a professional man with sharp features and thoughtful expression in dramatic office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvbwM7nbUirg1Z3FTV_ZOvVAuZvvrdrd3AYHO0AZTqoHzy_y0wOblOqctso9zb8jL8p2CmBhEUTtggdYc4HvwazL481obxrEFn21e4-rBGk0rRy735fpz4gqN6vspNOoN8YdIUuSeo9D1lhL8ZSVC1v2ZwaxFuDyFW2gC4T3tXgNb0UiYDAhFLLRogh__N65PAkNawZ2y01e5HxTwDzRdL8dEFUI76y-5_YAPRe-eRiomNNbA6mjPNDhRRdRgStGaxYDeS2iEG9zAz"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 px-8 pb-12 min-h-screen">
+<!-- Welcome Header -->
+<section class="mb-10">
+<div class="flex items-end justify-between">
+<div>
+<h1 class="font-headline text-4xl font-bold text-on-surface mb-2 tracking-tight">Good morning, Alex</h1>
+<p class="text-on-surface-variant font-body">Your AI fleet is running at 98% efficiency. 4 new generations completed since you left.</p>
+</div>
+<div class="flex space-x-3">
+<div class="flex items-center space-x-2 bg-surface-container-high px-4 py-2 rounded-xl">
+<span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+<span class="text-xs font-medium uppercase tracking-widest text-on-surface-variant">System Optimal</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Top Bento Grid -->
+<div class="grid grid-cols-12 gap-6 mb-10">
+<!-- Credits Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container rounded-xl p-6 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-8">
+<div>
+<p class="text-on-surface-variant text-sm font-medium mb-1">Available Credits</p>
+<h2 class="text-3xl font-bold text-on-surface font-headline">1,248 CR</h2>
+</div>
+<div class="bg-primary/10 text-primary p-2 rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+</div>
+</div>
+<!-- Mini Chart Visual -->
+<div class="h-16 flex items-end space-x-1.5">
+<div class="w-full bg-primary/20 h-8 rounded-sm"></div>
+<div class="w-full bg-primary/20 h-12 rounded-sm"></div>
+<div class="w-full bg-primary/30 h-10 rounded-sm"></div>
+<div class="w-full bg-primary/40 h-14 rounded-sm"></div>
+<div class="w-full bg-primary/50 h-11 rounded-sm"></div>
+<div class="w-full bg-primary h-16 rounded-sm shadow-[0_0_10px_rgba(192,193,255,0.4)]"></div>
+</div>
+<p class="mt-4 text-xs text-on-surface-variant flex items-center space-x-1">
+<span class="text-emerald-400 font-semibold">+12.5%</span>
+<span>since last month</span>
+</p>
+</div>
+<!-- Upgrade Feature Card -->
+<div class="col-span-12 lg:col-span-5 bg-obsidian-gradient rounded-xl p-6 relative overflow-hidden group shadow-[0_20px_50px_rgba(128,131,255,0.2)]">
+<div class="relative z-10 h-full flex flex-col justify-between">
+<div>
+<h3 class="text-2xl font-bold text-surface mb-2 font-headline">Unleash Obsidian v4</h3>
+<p class="text-surface/80 text-sm max-w-[240px]">Get priority GPU access and 50GB encrypted cloud storage for your models.</p>
+</div>
+<button class="w-fit bg-surface text-primary-container font-bold px-6 py-2.5 rounded-lg text-sm transition-transform group-hover:scale-105">Upgrade to Pro</button>
+</div>
+<!-- Abstract Glow Element -->
+<div class="absolute -right-10 -bottom-10 w-48 h-48 bg-white/20 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+<span class="material-symbols-outlined absolute right-6 top-6 text-surface/20 text-8xl rotate-12" style="font-variation-settings: 'wght' 100;">rocket_launch</span>
+</div>
+<!-- Optimization Card -->
+<div class="col-span-12 lg:col-span-3 bg-surface-container-high rounded-xl p-6 flex flex-col items-center justify-center text-center">
+<div class="relative w-28 h-28 mb-4">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-low" cx="56" cy="56" fill="transparent" r="48" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-tertiary-container shadow-lg" cx="56" cy="56" fill="transparent" r="48" stroke="currentColor" stroke-dasharray="301.6" stroke-dashoffset="60.32" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xl font-bold text-on-surface">80%</span>
+<span class="text-[9px] uppercase tracking-tighter text-on-surface-variant font-bold">Optimization</span>
+</div>
+</div>
+<h4 class="text-sm font-semibold text-on-surface">Model Health</h4>
+<p class="text-xs text-on-surface-variant mt-1">Obsidian-v4: Stable</p>
+</div>
+</div>
+<!-- Quick Actions -->
+<section class="mb-10">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-surface-container-low hover:bg-surface-container border border-outline-variant/10 rounded-xl p-4 flex items-center space-x-4 cursor-pointer transition-all active:scale-95">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">add_box</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Start Project</p>
+<p class="text-xs text-on-surface-variant">Initialize new canvas</p>
+</div>
+</div>
+<div class="bg-surface-container-low hover:bg-surface-container border border-outline-variant/10 rounded-xl p-4 flex items-center space-x-4 cursor-pointer transition-all active:scale-95">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">account_tree</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Browse Models</p>
+<p class="text-xs text-on-surface-variant">Explore neural catalog</p>
+</div>
+</div>
+<div class="bg-surface-container-low hover:bg-surface-container border border-outline-variant/10 rounded-xl p-4 flex items-center space-x-4 cursor-pointer transition-all active:scale-95">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">explore</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Explore Gallery</p>
+<p class="text-xs text-on-surface-variant">View community assets</p>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-8">
+<!-- Recent Creations -->
+<div class="col-span-12 xl:col-span-8">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold font-headline text-on-surface">Recent Creations</h3>
+<button class="text-primary text-xs font-semibold hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Item 1 -->
+<div class="bg-surface-container rounded-xl overflow-hidden group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="abstract liquid 3D render with floating glass spheres and iridescent purple and blue lighting on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATKh8nlVLaBKmVx0KyFtWu-tLsyapDzsDdgmPkj2jMBpD7vRmmFDKPxLPwSCI534wHmeo5Rrx6yJsei9U5Q0xm-nXS0xTRDz20JbhN1LlP3Smwu3IMPbC9_VozPKbkkcqN6nSux2aJV8OMUV_-9S2AGda9ynBBW5tBol6-gbdADe8q_ByrJ7QA0Ib_-tlYhN_baQHWiqazByqxNr0wdgbJfKqcuhuELFsjOdzQx9qbL99JsVJFSflQQkcLvPmjOda-O3BqL5tILgGp"/>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary uppercase tracking-widest">Obsidian-v4</div>
+</div>
+<div class="p-5">
+<h4 class="text-sm font-semibold text-on-surface mb-1">Ethereal Displacement Map</h4>
+<div class="flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Modified 2m ago</p>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface bg-surface-container-highest"></div>
+<div class="w-6 h-6 rounded-full border-2 border-surface bg-primary/20 flex items-center justify-center text-[8px]">+3</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container rounded-xl overflow-hidden group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="complex architectural structural geometry with sharp metallic edges and neon cyan highlights in a futuristic void" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVtxggaByTpoBTC_xD13NJWT6l2Oj8impTOoXrpH5U0lbzI-sLfHc3BuNAMXkXe4QFvCW8PvZjmegg2fciJiAijXniBbhbAZUSbj3UsbrUOMEUJOirr7FkPMHn2ykTnhWab61IgCV9H0oyFAZ370vrSXDe_U8hfT5mECv8T6_0O9Vjpcdc1kcQikQGCaEMWV8UbcgaeF6SPLgkfM-42A-h8f9riO3hV2X6s19h2tv1JU-L93BCgktLfQ1laWxExwheeu44ToqPylQ4"/>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary uppercase tracking-widest">Obsidian-v4</div>
+</div>
+<div class="p-5">
+<h4 class="text-sm font-semibold text-on-surface mb-1">Brutalist Data Structure</h4>
+<div class="flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Modified 45m ago</p>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface bg-surface-container-highest"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container rounded-xl overflow-hidden group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="vibrant colorful mesh gradient background with flowing organic shapes in magenta and deep indigo hues" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB10nkBftmblfkkgPTGtR9UDQr5dalKdqpU4gubsC8UZridhwy9J3IAfygdFhPxT8qLI5bIzFjpw0WTQlOVfJspFFom8I5ig5RD1ULNYbkUvL1kmIYpZCIIeEP_z4EZksN2I-69gGejDuZoJ-DYGiHuwAfL2goOlVrDTccWsGrXpb-ZR4br4lqzqti82fTAPYzUlqJyv-bqtVwL1H8HFiQ59ON71beXNSLtooYWJQ-m8bB3b1i7eqvuP88xkzboJ_2rH3veWbbEmRg"/>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary uppercase tracking-widest">NLP-Gen-v2</div>
+</div>
+<div class="p-5">
+<h4 class="text-sm font-semibold text-on-surface mb-1">Tonal Flow Synthesis</h4>
+<div class="flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Modified 3h ago</p>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface bg-surface-container-highest"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="bg-surface-container rounded-xl overflow-hidden group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="microscopic close up of digital circuit board with glowing golden electricity paths and dark technological obsidian base" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQErU-FOhpxQ6DHSM6sC4hP6XgvTLOovoUhy6tHb3R910vgEApPnawwBxzFhnNo8zxQx6DJ0S4jHVvjWl30NgsJUqE1PbzxYdDDbBNCylPXe7zovyQt_tuC12-FUKAoh9n-2dxEdPsUxpqwNelspq8JehXrs858e1bJ8JA-AGWciqiruozECPVgidBi2yoiKMeGXhEvavjniy17NcWUmiYnydAOdoNlJTLY7109rdpiDZPz23q6QtEy3jtznMBywaQ8TfLj7A4ce4x"/>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-primary uppercase tracking-widest">Titan-v1</div>
+</div>
+<div class="p-5">
+<h4 class="text-sm font-semibold text-on-surface mb-1">Neural Core Visualization</h4>
+<div class="flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Modified 1d ago</p>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface bg-surface-container-highest"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Efficiency & Side Stats -->
+<div class="col-span-12 xl:col-span-4 space-y-6">
+<div class="bg-surface-container rounded-xl p-6">
+<h3 class="text-lg font-bold font-headline text-on-surface mb-6">Resource Efficiency</h3>
+<div class="space-y-6">
+<!-- Image Gen -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-semibold text-on-surface-variant">Image Generation</span>
+<span class="text-xs text-on-surface">74%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full shadow-[0_0_10px_rgba(192,193,255,0.4)]" style="width: 74%"></div>
+</div>
+</div>
+<!-- NLP Analysis -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-semibold text-on-surface-variant">NLP Analysis</span>
+<span class="text-xs text-on-surface">92%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full shadow-[0_0_10px_rgba(160,120,255,0.4)]" style="width: 92%"></div>
+</div>
+</div>
+<!-- Video Frames -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-semibold text-on-surface-variant">Video Frames</span>
+<span class="text-xs text-on-surface">31%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 31%"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/10 text-center">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant/50 font-bold mb-4">Real-time Performance</p>
+<div class="flex justify-center space-x-6">
+<div>
+<p class="text-xl font-bold text-on-surface">1.2s</p>
+<p class="text-[9px] text-on-surface-variant">Latency</p>
+</div>
+<div class="w-px h-8 bg-outline-variant/20"></div>
+<div>
+<p class="text-xl font-bold text-on-surface">4.8k</p>
+<p class="text-[9px] text-on-surface-variant">Ops/sec</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Intelligence Badge Sidebar -->
+<div class="bg-surface-container-low border border-tertiary/10 rounded-xl p-5 flex items-start space-x-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary animate-pulse" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-on-surface">Auto-scaling Active</h4>
+<p class="text-xs text-on-surface-variant mt-1">Obsidian detected peak load and provisioned 2 additional GPU nodes automatically.</p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/10 rounded-xl p-5">
+<h4 class="text-sm font-semibold text-on-surface mb-4">Recent Notifications</h4>
+<div class="space-y-4">
+<div class="flex items-start space-x-3">
+<span class="w-2 h-2 mt-1.5 bg-primary rounded-full"></span>
+<p class="text-xs text-on-surface-variant leading-relaxed">Model <span class="text-on-surface font-medium">Obsidian-v4</span> fine-tuning completed successfully.</p>
+</div>
+<div class="flex items-start space-x-3">
+<span class="w-2 h-2 mt-1.5 bg-on-surface-variant/30 rounded-full"></span>
+<p class="text-xs text-on-surface-variant leading-relaxed">Export of <span class="text-on-surface font-medium">Dataset_Final.zip</span> is ready for download.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
